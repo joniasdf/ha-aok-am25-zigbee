@@ -1,0 +1,428 @@
+# Example Home Assistant Lovelace dashboard (url_path: verhot-ohjaus).
+# Replace the example entity ids (cover.verho_vasen, cover.verho_oikea, and the
+# matching sensor./select./script.verho_* entities) with your own.
+# Button labels 'Tilan vaihto (up/down)' call click_control — they toggle jog vs
+# continuous mode; they do not step the motor.
+title: Verhot
+views:
+- title: Verhot
+  path: verhot
+  icon: mdi:blinds-vertical
+  type: masonry
+  cards:
+  - type: markdown
+    title: 'Ohje: rajojen asetus'
+    content: '1. Varmista, että moottori on **jatkuvassa ajossa** (ei jog-tilassa). Jos verho liikkuu
+      vain yhden pykälän per komento, paina **Tilan vaihto** kerran.
+
+      2. Aja verho **ylös** haluamaasi yläasentoon (**Ylös**, tarkenna ryömintänapeilla) ja paina **Seis**
+      oikeassa kohdassa.
+
+      3. Paina **Tallenna yläraja** ja vahvista. Moottori nytkähtää kuittaukseksi.
+
+      4. Aja verho **alas** alaasentoon, paina **Seis** oikeassa kohdassa ja paina **Tallenna alaraja**.
+
+      5. Tee sama toiselle verholle ja tarkista, että molemmat ovat samassa kohdassa (käytä ryömintänappeja).
+
+
+      *Poista rajat* tyhjentää molemmat rajat. Verho ei liiku, kun painat rajanappeja – ne vain tallentavat
+      nykyisen kohdan.
+
+
+      **Tilan vaihto (`click_control`)** ei askella verhoa. Se vaihtaa moottorin jog-tilan (yksi pykälä
+      per komento) ja jatkuvan ajon välillä. Moottori nytkähtää kuittaukseksi. Matala akku voi myös pakottaa
+      jog-tilan.'
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: '## Molemmat verhot yhdessä'
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Molemmat ylös
+        icon: mdi:arrow-up-bold
+        show_name: true
+        show_icon: true
+        icon_height: 60px
+        tap_action:
+          action: perform-action
+          perform_action: cover.open_cover
+          target:
+            entity_id:
+            - cover.verho_oikea
+            - cover.verho_vasen
+      - type: button
+        name: Molemmat seis
+        icon: mdi:stop
+        show_name: true
+        show_icon: true
+        icon_height: 60px
+        tap_action:
+          action: perform-action
+          perform_action: cover.stop_cover
+          target:
+            entity_id:
+            - cover.verho_oikea
+            - cover.verho_vasen
+      - type: button
+        name: Molemmat alas
+        icon: mdi:arrow-down-bold
+        show_name: true
+        show_icon: true
+        icon_height: 60px
+        tap_action:
+          action: perform-action
+          perform_action: cover.close_cover
+          target:
+            entity_id:
+            - cover.verho_oikea
+            - cover.verho_vasen
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: '## Vasen verho'
+    - type: tile
+      entity: cover.verho_vasen
+      name: Vasen verho
+      features:
+      - type: cover-open-close
+      - type: cover-position
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Ylös
+        icon: mdi:arrow-up-bold
+        show_name: true
+        show_icon: true
+        icon_height: 60px
+        tap_action:
+          action: perform-action
+          perform_action: cover.open_cover
+          target:
+            entity_id: cover.verho_vasen
+      - type: button
+        name: Seis
+        icon: mdi:stop
+        show_name: true
+        show_icon: true
+        icon_height: 60px
+        tap_action:
+          action: perform-action
+          perform_action: cover.stop_cover
+          target:
+            entity_id: cover.verho_vasen
+      - type: button
+        name: Alas
+        icon: mdi:arrow-down-bold
+        show_name: true
+        show_icon: true
+        icon_height: 60px
+        tap_action:
+          action: perform-action
+          perform_action: cover.close_cover
+          target:
+            entity_id: cover.verho_vasen
+    - type: markdown
+      content: '**Hienosäätö (ryömintä)** – ajaa verhoa hetken ja pysäyttää'
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Isompi askel ylös
+        icon: mdi:chevron-double-up
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: script.verho_vasen_iso_ylos
+      - type: button
+        name: Pieni askel ylös
+        icon: mdi:chevron-up
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: script.verho_vasen_pieni_ylos
+      - type: button
+        name: Pieni askel alas
+        icon: mdi:chevron-down
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: script.verho_vasen_pieni_alas
+      - type: button
+        name: Isompi askel alas
+        icon: mdi:chevron-double-down
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: script.verho_vasen_iso_alas
+    - &id001
+      type: markdown
+      content: '**Moottorin tila** – nämä napit (`click_control`) eivät tee askelta, vaan vaihtavat jog-tilan
+        ja jatkuvan ajon välillä'
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Tilan vaihto (up)
+        icon: mdi:arrow-collapse-up
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_vasen_click_control
+          data:
+            option: up
+      - type: button
+        name: Tilan vaihto (down)
+        icon: mdi:arrow-collapse-down
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_vasen_click_control
+          data:
+            option: down
+    - type: markdown
+      content: '**Rajat** – aja verho ensin oikeaan kohtaan ja paina Seis'
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Tallenna yläraja
+        icon: mdi:content-save-move
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_vasen_cover_limit
+          data:
+            option: set_up
+          confirmation:
+            text: 'Vasen verho: tallennetaanko nykyinen kohta YLÄRAJAKSI?'
+      - type: button
+        name: Tallenna alaraja
+        icon: mdi:content-save-move-outline
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_vasen_cover_limit
+          data:
+            option: set_down
+          confirmation:
+            text: 'Vasen verho: tallennetaanko nykyinen kohta ALARAJAKSI?'
+      - type: button
+        name: Poista rajat
+        icon: mdi:delete-forever
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_vasen_cover_limit
+          data:
+            option: delete_both
+          confirmation:
+            text: 'Vasen verho: poistetaanko KAIKKI rajat (ylä- ja alaraja)?'
+    - type: entities
+      entities:
+      - entity: sensor.verho_vasen_battery
+        name: Akku
+      - entity: select.verho_vasen_reverse_direction
+        name: Suunnan vaihto (reverse_direction)
+      - entity: select.verho_vasen_cover_limit
+        name: Rajan asetus (cover_limit)
+      - entity: select.verho_vasen_click_control
+        name: 'Tila: jog/jatkuva (click_control)'
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: '## Oikea verho'
+    - type: tile
+      entity: cover.verho_oikea
+      name: Oikea verho
+      features:
+      - type: cover-open-close
+      - type: cover-position
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Ylös
+        icon: mdi:arrow-up-bold
+        show_name: true
+        show_icon: true
+        icon_height: 60px
+        tap_action:
+          action: perform-action
+          perform_action: cover.open_cover
+          target:
+            entity_id: cover.verho_oikea
+      - type: button
+        name: Seis
+        icon: mdi:stop
+        show_name: true
+        show_icon: true
+        icon_height: 60px
+        tap_action:
+          action: perform-action
+          perform_action: cover.stop_cover
+          target:
+            entity_id: cover.verho_oikea
+      - type: button
+        name: Alas
+        icon: mdi:arrow-down-bold
+        show_name: true
+        show_icon: true
+        icon_height: 60px
+        tap_action:
+          action: perform-action
+          perform_action: cover.close_cover
+          target:
+            entity_id: cover.verho_oikea
+    - type: markdown
+      content: '**Hienosäätö (ryömintä)** – ajaa verhoa hetken ja pysäyttää'
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Isompi askel ylös
+        icon: mdi:chevron-double-up
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: script.verho_oikea_iso_ylos
+      - type: button
+        name: Pieni askel ylös
+        icon: mdi:chevron-up
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: script.verho_oikea_pieni_ylos
+      - type: button
+        name: Pieni askel alas
+        icon: mdi:chevron-down
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: script.verho_oikea_pieni_alas
+      - type: button
+        name: Isompi askel alas
+        icon: mdi:chevron-double-down
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: script.verho_oikea_iso_alas
+    - *id001
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Tilan vaihto (up)
+        icon: mdi:arrow-collapse-up
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_oikea_click_control
+          data:
+            option: up
+      - type: button
+        name: Tilan vaihto (down)
+        icon: mdi:arrow-collapse-down
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_oikea_click_control
+          data:
+            option: down
+    - type: markdown
+      content: '**Rajat** – aja verho ensin oikeaan kohtaan ja paina Seis'
+    - type: horizontal-stack
+      cards:
+      - type: button
+        name: Tallenna yläraja
+        icon: mdi:content-save-move
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_oikea_cover_limit
+          data:
+            option: set_up
+          confirmation:
+            text: 'Oikea verho: tallennetaanko nykyinen kohta YLÄRAJAKSI?'
+      - type: button
+        name: Tallenna alaraja
+        icon: mdi:content-save-move-outline
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_oikea_cover_limit
+          data:
+            option: set_down
+          confirmation:
+            text: 'Oikea verho: tallennetaanko nykyinen kohta ALARAJAKSI?'
+      - type: button
+        name: Poista rajat
+        icon: mdi:delete-forever
+        show_name: true
+        show_icon: true
+        icon_height: 40px
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.verho_oikea_cover_limit
+          data:
+            option: delete_both
+          confirmation:
+            text: 'Oikea verho: poistetaanko KAIKKI rajat (ylä- ja alaraja)?'
+    - type: entities
+      entities:
+      - entity: sensor.verho_oikea_battery
+        name: Akku
+      - entity: select.verho_oikea_reverse_direction
+        name: Suunnan vaihto (reverse_direction)
+      - entity: select.verho_oikea_cover_limit
+        name: Rajan asetus (cover_limit)
+      - entity: select.verho_oikea_click_control
+        name: 'Tila: jog/jatkuva (click_control)'

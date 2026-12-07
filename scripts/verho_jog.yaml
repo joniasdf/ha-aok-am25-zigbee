@@ -1,0 +1,140 @@
+# Example Home Assistant jog (inch) scripts for two side-by-side roller blinds.
+# Small step = 400 ms, large step = 1500 ms, then stop_cover. mode: single.
+# Replace cover.verho_vasen / cover.verho_oikea with your cover entity ids.
+# Paste into scripts.yaml or import via Settings → Automations & scenes → Scripts.
+verho_vasen_pieni_ylos:
+  alias: 'Vasen verho: pieni askel ylös'
+  description: Ajaa verhoa hetken (400 ms) ylös ja pysäyttää. Ei muuta rajoja.
+  mode: single
+  icon: mdi:blinds-vertical
+  sequence:
+  - action: cover.open_cover
+    target:
+      entity_id: cover.verho_vasen
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 400
+  - action: cover.stop_cover
+    target:
+      entity_id: cover.verho_vasen
+verho_vasen_pieni_alas:
+  alias: 'Vasen verho: pieni askel alas'
+  description: Ajaa verhoa hetken (400 ms) alas ja pysäyttää. Ei muuta rajoja.
+  mode: single
+  icon: mdi:blinds-vertical
+  sequence:
+  - action: cover.close_cover
+    target:
+      entity_id: cover.verho_vasen
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 400
+  - action: cover.stop_cover
+    target:
+      entity_id: cover.verho_vasen
+verho_vasen_iso_ylos:
+  alias: 'Vasen verho: isompi askel ylös'
+  description: Ajaa verhoa hetken (1500 ms) ylös ja pysäyttää. Ei muuta rajoja.
+  mode: single
+  icon: mdi:blinds-vertical
+  sequence:
+  - action: cover.open_cover
+    target:
+      entity_id: cover.verho_vasen
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 1500
+  - action: cover.stop_cover
+    target:
+      entity_id: cover.verho_vasen
+verho_vasen_iso_alas:
+  alias: 'Vasen verho: isompi askel alas'
+  description: Ajaa verhoa hetken (1500 ms) alas ja pysäyttää. Ei muuta rajoja.
+  mode: single
+  icon: mdi:blinds-vertical
+  sequence:
+  - action: cover.close_cover
+    target:
+      entity_id: cover.verho_vasen
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 1500
+  - action: cover.stop_cover
+    target:
+      entity_id: cover.verho_vasen
+verho_oikea_pieni_ylos:
+  alias: 'Oikea verho: pieni askel ylös'
+  description: Ajaa verhoa hetken (400 ms) ylös ja pysäyttää. Ei muuta rajoja.
+  mode: single
+  icon: mdi:blinds-vertical
+  sequence:
+  - action: cover.open_cover
+    target:
+      entity_id: cover.verho_oikea
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 400
+  - action: cover.stop_cover
+    target:
+      entity_id: cover.verho_oikea
+verho_oikea_pieni_alas:
+  alias: 'Oikea verho: pieni askel alas'
+  description: Ajaa verhoa hetken (400 ms) alas ja pysäyttää. Ei muuta rajoja.
+  mode: single
+  icon: mdi:blinds-vertical
+  sequence:
+  - action: cover.close_cover
+    target:
+      entity_id: cover.verho_oikea
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 400
+  - action: cover.stop_cover
+    target:
+      entity_id: cover.verho_oikea
+verho_oikea_iso_ylos:
+  alias: 'Oikea verho: isompi askel ylös'
+  description: Ajaa verhoa hetken (1500 ms) ylös ja pysäyttää. Ei muuta rajoja.
+  mode: single
+  icon: mdi:blinds-vertical
+  sequence:
+  - action: cover.open_cover
+    target:
+      entity_id: cover.verho_oikea
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 1500
+  - action: cover.stop_cover
+    target:
+      entity_id: cover.verho_oikea
+verho_oikea_iso_alas:
+  alias: 'Oikea verho: isompi askel alas'
+  description: Ajaa verhoa hetken (1500 ms) alas ja pysäyttää. Ei muuta rajoja.
+  mode: single
+  icon: mdi:blinds-vertical
+  sequence:
+  - action: cover.close_cover
+    target:
+      entity_id: cover.verho_oikea
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 1500
+  - action: cover.stop_cover
+    target:
+      entity_id: cover.verho_oikea
